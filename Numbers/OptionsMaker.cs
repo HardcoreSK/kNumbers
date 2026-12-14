@@ -70,7 +70,7 @@
         {
             yield return new FloatMenuOption("Race".Translate(), () => AddPawnColumnAtBestPositionAndRefresh(DefDatabase<PawnColumnDef>.GetNamedSilentFail("Numbers_Race")));
             yield return new FloatMenuOption("Faction".Translate(), () => AddPawnColumnAtBestPositionAndRefresh(DefDatabase<PawnColumnDef>.GetNamedSilentFail("Numbers_Faction")));
-            yield return new FloatMenuOption("Gender", () => AddPawnColumnAtBestPositionAndRefresh(DefDatabase<PawnColumnDef>.GetNamedSilentFail("Gender")));
+            yield return new FloatMenuOption("Gender".Translate(), () => AddPawnColumnAtBestPositionAndRefresh(DefDatabase<PawnColumnDef>.GetNamedSilentFail("Gender")));
         }
 
         public List<FloatMenuOption> FloatMenuOptionsFor(IEnumerable<PawnColumnDef> pcdList, Func<PawnColumnDef, string> labelOverride)
@@ -116,6 +116,7 @@
 
             if (PawnTable == NumbersDefOf.Numbers_Animals)
             {
+                list.RemoveAll(x => x.Label == "Gender".Translate().Resolve()); //duplicate
                 list.AddRange(FloatMenuOptionsFor(PawnColumnOptionDefOf.Animals.options
                     .Concat(DefDatabase<PawnTableDef>.GetNamed("Animals").columns)
                     .Where(x => pcdValidator(x))
@@ -133,7 +134,7 @@
 
             if (PawnTable == NumbersDefOf.Numbers_WildAnimals)
             {
-                list.RemoveAll(x => x.Label == "Gender"); //duplicate
+                list.RemoveAll(x => x.Label == "Gender".Translate().Resolve()); //duplicate
                 list.AddRange(FloatMenuOptionsFor(PawnColumnOptionDefOf.WildAnimals.options
                     .Concat(DefDatabase<PawnTableDef>.GetNamed("Wildlife").columns)
                     .Where(x => pcdValidator(x))));
@@ -142,7 +143,7 @@
             if (PawnTable == NumbersDefOf.Numbers_WildMen)
             {
                 // Add Wild Animals Options to Wildmen Table
-                list.RemoveAll(x => x.Label == "Gender"); //duplicate
+                list.RemoveAll(x => x.Label == "Gender".Translate().Resolve()); //duplicate
                 list.AddRange(FloatMenuOptionsFor(PawnColumnOptionDefOf.WildAnimals.options
                     .Concat(DefDatabase<PawnTableDef>.GetNamed("Wildlife").columns)
                     .Where(x => pcdValidator(x))));
@@ -233,7 +234,7 @@
                     numbers.UpdateFilter();
                     numbers.RefreshAndStoreSessionInWorldComp();
                 }
-                string label = tableDefToBe.Split(',')[1] == "Default" ? tableDefToBe.Split(',')[0].Split('_')[1] + " (" + tableDefToBe.Split(',')[1] + ")" : tableDefToBe.Split(',')[1];
+                string label = HorribleStringParsersForSaving.LabelForStoredPawnTableDef(tableDefToBe);
                 loadOptions.Add(new FloatMenuOption(label, ApplySetting));
             }
 

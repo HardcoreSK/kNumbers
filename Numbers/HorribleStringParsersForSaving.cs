@@ -28,6 +28,18 @@
             return stringBuilder.ToString();
         }
 
+        //Numbers_MainTable,Default => Colonists (Default)
+        public static string LabelForStoredPawnTableDef(string ptd)
+        {
+            string[] pawnTableDef = ptd.Split(',');
+
+            if (pawnTableDef[1] != "Default")
+                return pawnTableDef[1];
+
+            string tableLabel = DefDatabase<PawnTableDef>.GetNamedSilentFail(pawnTableDef[0])?.label ?? pawnTableDef[0];
+            return $"{tableLabel} ({"Default".Translate()})";
+        }
+
         public static PawnTableDef TurnCommaDelimitedStringIntoPawnTableDef(string ptd)
         {
             string[] pawnTableDef = ptd.Split(',');

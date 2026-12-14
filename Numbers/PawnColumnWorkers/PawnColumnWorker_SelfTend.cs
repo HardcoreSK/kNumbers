@@ -27,7 +27,7 @@ namespace Numbers
                 {
                     // Work priorities may be uninitialized (e.g., newly joined pawn) or corrupt
                     Messages.Message(
-                        "Cannot enable self tend because work priorities are uninitialized or corrupt for the pawn.",
+                        "Numbers_SelfTendNoWorkPriorities".Translate(),
                         pawn,
                         MessageTypeDefOf.CautionInput,
                         false

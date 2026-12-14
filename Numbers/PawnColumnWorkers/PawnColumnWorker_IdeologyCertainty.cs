@@ -16,7 +16,7 @@ namespace Numbers
             Ideo ideo = pawn.ideo?.Ideo;
             string certainty = GetTextFor(pawn);
 
-            NamedArgument ideoArg = ideo != null ? ideo.Named("IDEO") : "None".Named("IDEO");
+            NamedArgument ideoArg = ideo != null ? ideo.Named("IDEO") : "None".Translate().Named("IDEO");
 
             return "CertaintyInIdeo".Translate(pawn.Named("PAWN"), ideoArg) + $": {certainty}";
         }

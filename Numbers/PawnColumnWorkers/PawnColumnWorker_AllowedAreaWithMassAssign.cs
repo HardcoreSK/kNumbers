@@ -21,7 +21,7 @@ namespace Numbers
 
         protected override string GetHeaderTip(PawnTable table)
         {
-            return base.GetHeaderTip(table) + "\nShift + control + click: Set all pawns to zone";
+            return base.GetHeaderTip(table) + "\n" + "Numbers_MassAssignArea_Tooltip".Translate();
         }
 
         protected override void HeaderClicked(Rect headerRect, PawnTable table)

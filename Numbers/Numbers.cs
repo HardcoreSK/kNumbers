@@ -29,6 +29,10 @@
             harmony.Patch(AccessTools.Method(typeof(DefGenerator), nameof(DefGenerator.GenerateImpliedDefs_PreResolve)),
                 postfix: new HarmonyMethod(typeof(Numbers), nameof(Columndefs)));
 
+            // Animal Tab sets some of the same header tips in English, so this has to run after it.
+            harmony.Patch(AccessTools.Method(typeof(DefGenerator), nameof(DefGenerator.GenerateImpliedDefs_PreResolve)),
+                postfix: new HarmonyMethod(typeof(Numbers), nameof(NameIconColumns)) { priority = Priority.Last });
+
             harmony.Patch(AccessTools.Method(typeof(PawnColumnWorker), "HeaderClicked"),
                 prefix: new HarmonyMethod(typeof(Numbers), nameof(RightClickToRemoveHeader)));
 
@@ -70,7 +74,14 @@
             }
             var pred = DefDatabase<PawnColumnDef>.GetNamed("Predator");
             pred.sortable = true;
-            pred.headerTip = "Predator";
+        }
+
+        // The column menus fall back to the defName of a column with no label or header tip.
+        private static void NameIconColumns()
+        {
+            DefDatabase<PawnColumnDef>.GetNamed("Predator").headerTip = "Numbers_Predator".Translate();
+            DefDatabase<PawnColumnDef>.GetNamed("Gender").headerTip = "Gender".Translate();
+            DefDatabase<PawnColumnDef>.GetNamed("Pregnant").headerTip = "Numbers_Pregnant".Translate();
         }
 
         private static bool RightClickToRemoveHeader(PawnColumnWorker __instance, Rect headerRect, PawnTable table)
@@ -496,7 +507,7 @@
                     {
                         settings.storedPawnTableDefs.RemoveAt(i);
                     }
-                    TooltipHandler.TipRegion(rect2, "delet this");
+                    TooltipHandler.TipRegion(rect2, "Delete".Translate());
 
                     Rect rect5 = new(0, 0, rect.width - rowHeight - 2f, rect.height);
                     Text.Anchor = TextAnchor.MiddleLeft;
@@ -555,11 +566,7 @@
 
             foreach (string storedPawnTableDef in settings.storedPawnTableDefs)
             {
-                if (storedPawnTableDef.Split(',')[1] == "Default")
-                    cachedList.Add(storedPawnTableDef.Split(',')[0].Split('_')[1] + " (" + storedPawnTableDef.Split(',')[1] + ")");
-                //Numbers_MainTable,Default => MainTable (Default)
-                else
-                    cachedList.Add(storedPawnTableDef.Split(',')[1]);
+                cachedList.Add(HorribleStringParsersForSaving.LabelForStoredPawnTableDef(storedPawnTableDef));
             }
             return cachedList;
         }

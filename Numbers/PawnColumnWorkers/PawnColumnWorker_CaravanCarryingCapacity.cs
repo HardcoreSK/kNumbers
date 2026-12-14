@@ -19,14 +19,14 @@ namespace Numbers
                 return "";
 
             float capacity = MassUtility.Capacity(pawn);
-            return $"{capacity:0.#} kg";
+            return $"{capacity:0.#} {"kg".Translate()}";
         }
 
         protected override string GetTip(Pawn pawn)
         {
             if (pawn == null)
                 return null;
-            return "Amount of mass that can be carried in caravan. It is not same as carrying capacity.";
+            return "Numbers_CaravanCarryingCapacity_Tooltip".Translate();
         }
     }
 }

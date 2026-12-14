@@ -22,7 +22,7 @@
             }
             if (!new System.Text.RegularExpressions.Regex("^[a-zA-Z0-9\\-_]*$").IsMatch(name)) //sanitize user input
             {
-                return "Should only contain letters, numbers, underscores, or dashes";
+                return "Numbers_InvalidLayoutName".Translate();
             }
             return true;
         }
