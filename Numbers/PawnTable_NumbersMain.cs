@@ -47,10 +47,16 @@
 
         public void ApplyColumnRemoval()
         {
+            if (filtersToApply.Count == 0)
+                return;
+
             while (filtersToApply.Count > 0)
             {
                 RemoveColumns(filtersToApply.Dequeue());
             }
+
+            // The open window measured its columns before these were removed.
+            MainTabWindowUtility.NotifyAllPawnTables_PawnsChanged();
         }
     }
 }
